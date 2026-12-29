@@ -11,6 +11,15 @@ the start drive. The installer says so before it erases one.
 The installer follows Pectin's guided installer (github.com/Cosmo/pectin) and is used with its
 author's permission.
 
+Raspberry Pi 4B is experimental and is not a macOS install. Cortex-A72 cannot run the 16 KiB
+`vma2` kernel. To stage the Pi 4B firmware settings and the halt stub:
+
+```bash
+./malum-install --board raspberry-pi-4b --experimental --boot-only --out ~/pi4b-boot
+```
+
+That command does not erase a drive and does not download macOS.
+
 Sven Guenther's macOS-host image builder (PR #33) contributed the offline APFS role tagger
 `apfs_isc.py`, the account's still-image wallpaper and SEP-less launchd overrides in
 `macos_account.py`, the measured CPU numbers behind the idle daemon list, and tests for the disk and

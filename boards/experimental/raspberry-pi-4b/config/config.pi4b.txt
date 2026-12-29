@@ -1,0 +1,12 @@
+# Raspberry Pi 4B firmware settings for the experimental Malum target.
+# The Pi 4B bootloader loads start4.elf from the boot partition. Do not use the Pi 5 armstub.
+arm_64bit=1
+enable_uart=1
+uart_2ndstage=1
+hdmi_force_hotplug=1
+framebuffer_width=1024
+framebuffer_height=768
+framebuffer_depth=32
+gpu_mem=64
+kernel=kernel8.img
+kernel_address=0x80000

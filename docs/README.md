@@ -16,7 +16,7 @@ On a running system:
 - [Wi-Fi speed](WIFI_PERF.md)
 - [Serial console](uart.md)
 
-For people working on the code: [boards and where the code goes](BOARDS.md), the [porting guide](MACOS-27-PI5-PORTING-GUIDE.md), [Apple's USB stack](APPLE-USB-STACK.md),
+For people working on the code: [boards and where the code goes](BOARDS.md), the [Raspberry Pi 4B notes](../boards/experimental/raspberry-pi-4b/README.md), the [porting guide](MACOS-27-PI5-PORTING-GUIDE.md), [Apple's USB stack](APPLE-USB-STACK.md),
 [the boot profile](BOOT_PROFILE.md), [System Integrity Protection](SIP-MINIMAL.md), how [HDMI](CLEANROOM-HDMI.md) and
 [HDMI audio](CLEANROOM-HDMI-AUDIO.md) were written without looking at other drivers, and the [archive](archive/).
 

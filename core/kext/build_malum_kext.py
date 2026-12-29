@@ -85,6 +85,16 @@ def use_board(board: board_file.Board) -> None:
     FAR_TEXT_SOURCES, FAR_BSS_SOURCES = board.far_text, board.far_bss
 
 
+def cpu_for_board() -> str:
+    """A board may name its core in kext/mcpu.txt. The default stays the supported board's core."""
+    path = BOARD.folder / "kext" / "mcpu.txt"
+    if path.is_file():
+        cpu = path.read_text(encoding="utf-8").strip()
+        if cpu:
+            return cpu
+    return "cortex-a76"
+
+
 use_board(board_file.find(DEFAULT_BOARD))
 
 # name, address, size, kernelcache segment it must lie in, kext whose dead body it may cover (None: unowned)
@@ -541,7 +551,7 @@ def main() -> None:
         "-nostdlib",
         "-ffunction-sections",
         "-fdata-sections",
-        "-mcpu=cortex-a76",
+        f"-mcpu={cpu_for_board()}",
         "-mgeneral-regs-only",
         # Keep x29 as a valid frame pointer for XNU stack unwinding.
         "-fno-omit-frame-pointer",

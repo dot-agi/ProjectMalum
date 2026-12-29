@@ -1,0 +1,19 @@
+# The parts of Malum that make the Raspberry Pi 4B kernel. docs/BOARDS.md explains the fields.
+# Experimental: nothing of ours has run on a Pi 4B, and Cortex-A72 cannot take the 16 KiB vma2 kernel.
+name = "Raspberry Pi 4B"
+owner = "unassigned"
+drivers = ["experimental/bcm2711", "experimental/v3d42"]
+boot = "pi-firmware"
+
+sources = [
+    "kext_runtime.cpp",
+    "osmetaclass_lock.cpp",
+    "uart_mini_bcm2711.cpp",
+    "mailbox_bcm2711.cpp",
+    "sdhci_emmc2_bcm2711.cpp",
+    "genet_bcm2711.cpp",
+    "pcie_vl805_bcm2711.cpp",
+    "wifi_sdio_host_bcm2711.cpp",
+    "v3d42_probe.cpp",
+    "raspberry_pi_4b_entry.cpp",
+]

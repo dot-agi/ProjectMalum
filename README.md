@@ -71,6 +71,10 @@ Best results, overclocked. [All numbers, stock ones too](#numbers).
 
 It's still an experiment, so give it a spare SD card and read [Security](#security) first.
 
+A Raspberry Pi 4B port is on the experimental branch only. Its stub can print on the serial
+header; macOS itself does not start on Cortex-A72. See
+[boards/experimental/raspberry-pi-4b](boards/experimental/raspberry-pi-4b/README.md).
+
 ## What works
 
 ![What runs on the Pi: Xcode, iPhone apps in the iOS 27.3 Simulator, Minecraft Java Edition, Metal graphics, old Intel apps through Rosetta 2, Safari, Firefox and Spotify, Gigabit Ethernet and Wi-Fi, USB, fan, clock and power button](docs/assets/what-runs.webp)

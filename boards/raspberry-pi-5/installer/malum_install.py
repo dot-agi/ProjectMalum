@@ -104,6 +104,12 @@ def build_parser() -> argparse.ArgumentParser:
                        "flag, and a missing one stops with exit 2 and names it.")
     ap.add_argument("command", nargs="?", default="install", choices=COMMANDS,
                     help="install (default), doctor (check this machine), list-drives, clean")
+    ap.add_argument("--board", default="raspberry-pi-5",
+                    help="raspberry-pi-5 (default). raspberry-pi-4b needs --experimental and --boot-only")
+    ap.add_argument("--experimental", action="store_true",
+                    help="allow an experimental board such as raspberry-pi-4b")
+    ap.add_argument("--boot-only", action="store_true",
+                    help="with --board raspberry-pi-4b: stage boot files into --out, do not write macOS")
     t = ap.add_argument_group("target (pick one)")
     t.add_argument("--out", type=Path, help="write a disk image file")
     t.add_argument("--disk", help="erase and write this drive: disk4 on macOS, sdb on Linux (see list-drives)")
@@ -1623,8 +1629,30 @@ def guide(args, rep) -> None:
     rep.guide(lambda quiet: doctor(checked(args), quiet), lambda a: protect_paths(checked(a)))
 
 
+def run_pi4b(args) -> int:
+    """Experimental Pi 4B path. The Pi 5 installer below stays the default."""
+    script = ROOT / "boards/experimental/raspberry-pi-4b/installer/pi4b_install.py"
+    cmd = [sys.executable, str(script)]
+    if args.experimental:
+        cmd.append("--experimental")
+    if args.boot_only:
+        cmd.append("--boot-only")
+    if args.out:
+        cmd += ["--out", str(args.out)]
+    if args.disk:
+        cmd += ["--disk", args.disk]
+    if args.offline:
+        cmd.append("--offline")
+    cmd += ["--cache", str(args.cache)]
+    return subprocess.call(cmd)
+
+
 def run(args, rep=None) -> int:
     rep = rep or events.CURRENT
+    if getattr(args, "board", "raspberry-pi-5") != "raspberry-pi-5":
+        if args.board != "raspberry-pi-4b":
+            raise usage(f"unknown board {args.board}", "--board raspberry-pi-5")
+        return run_pi4b(args)
     validate(args)
     if args.clean or args.command == "clean":
         removed = clean(args, rep, args.clean == "all")
